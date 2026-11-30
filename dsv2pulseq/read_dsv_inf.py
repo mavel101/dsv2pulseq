@@ -102,7 +102,7 @@ def read_dsv_inf(file, seq):
                     sample_str = adc_str[adc_str.rfind(':')+1:adc_str.rfind('/')].strip()
                     # filter RX events during RFs
                     if 'VOP_READOUT' not in adc_str and 'RFMonitor' not in adc_str and 'RFInstrData' not in adc_str and 'SMD' not in sample_str:
-                        adc_samples = float(sample_str)
+                        adc_samples = int(sample_str)
                         adc_dur = float(adc_str[adc_str.rfind('/')+1:].strip())
                         block.add_adc(adc_dur, adc_samples, ts)
                 if line[ix[5]+1:ix[6]].strip():
